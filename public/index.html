@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="MarchéFrais : le meilleur des fruits et légumes, directement du producteur à votre table."
+      content="Mon Marché : le meilleur des fruits et légumes, directement du producteur à votre table."
     />
     <meta name="theme-color" content="#15803d" />
-    <title>MarchéFrais — Le bon goût du frais</title>
+    <title>Mon Marché — Le bon goût du frais</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -861,7 +861,7 @@
             `${item.name} (${item.quantity} × ${item.unit}) | ${money(item.price * item.quantity)}`
         );
         const message = `Bonjour / Bonsoir MarchéFrais vous allez bien? Voici mes commandes\n\nProduit | Prix\n${rows.join('\n')}\n\nSous-total : ${money(total)}`;
-        const whatsapp = new URL('https://wa.me/2250720743626');
+        const whatsapp = new URL('https://wa.me/2250720743629');
         whatsapp.searchParams.set('text', message);
         document.querySelector('#checkout-whatsapp').href = whatsapp.toString();
         const gmail = new URL('https://mail.google.com/mail/');
