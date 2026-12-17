@@ -856,11 +856,12 @@
           : '<div class="flex h-full flex-col items-center justify-center text-center"><p class="text-lg font-bold">Votre panier est vide</p><p class="mt-2 text-sm text-[#859188]">Il ne demande qu’à être rempli de fraîcheur.</p><button id="continue-shopping" class="mt-5 text-sm font-bold text-[#15803d] underline">Découvrir les produits</button></div>';
       }
       function updateCheckoutLinks(items, total) {
+        const siteUrl = window.location.origin;
         const rows = items.map(
           (item) =>
             `${item.name} (${item.quantity} × ${item.unit}) | ${money(item.price * item.quantity)}`
         );
-        const message = `Bonjour / Bonsoir MarchéFrais vous allez bien? Voici mes commandes\n\nProduit | Prix\n${rows.join('\n')}\n\nSous-total : ${money(total)}`;
+        const message = `Bonjour / Bonsoir MarchéFrais vous allez bien? Voici mes commandes\n\nProduit | Prix\n${rows.join('\n')}\n\nSous-total : ${money(total)}\n\nCommande effectuée depuis le site : ${siteUrl}`;
         const whatsapp = new URL('https://wa.me/2250720743629');
         whatsapp.searchParams.set('text', message);
         document.querySelector('#checkout-whatsapp').href = whatsapp.toString();
