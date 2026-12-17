@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="fr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MarchéFrais : le meilleur des fruits et légumes, directement du producteur à votre table."
+    />
+    <meta name="theme-color" content="#15803d" />
+    <title>MarchéFrais — Le bon goût du frais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="shortcut icon"
+      href="/public/Logo ( Mon Marché ) Arrière-Plan Désactivé.png"
+      type="image/x-icon"
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: 'DM Sans', sans-serif;
+        color: #183c2a;
+        background: #fafaf9;
+      }
+      h1,
+      h2,
+      h3,
+      .heading {
+        font-family: 'Manrope', sans-serif;
+      }
+      .product-image {
+        transition: transform 0.45s ease;
+      }
+      .product-card:hover .product-image {
+        transform: scale(1.06);
+      }
+      .filter[aria-pressed='true'] {
+        background: #15803d;
+        color: white;
+        border-color: #15803d;
+      }
+      .drawer {
+        transition: transform 0.3s ease;
+        transform: translateX(100%);
+      }
+      .drawer.open {
+        transform: translateX(0);
+      }
+      .overlay {
+        transition: opacity 0.3s ease;
+      }
+      .hero-image {
+        background-image: url('/market-hero.png');
+        background-size: cover;
+        background-position: center;
+      }
+      :focus-visible {
+        outline: 3px solid #ea580c;
+        outline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="overflow-x-hidden">
+    <div
+      class="bg-[#15803d] px-4 py-2 text-center text-xs font-medium tracking-wide text-white sm:text-sm"
+    >
+      Le bon goût du frais, livré chez vous
+    </div>
+    <header
+      class="sticky top-0 z-30 border-b border-[#e7ebe5] bg-[#fafaf9]/95 backdrop-blur "
+    >
+      <div
+        class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-3 px-5 py-4 lg:px-8"
+      >
+        <a
+          href="#accueil"
+          class="heading flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#154d2d]"
+          aria-label="MarchéFrais, accueil"
+        >
+          <span class="flex h-16 w-16 items-center justify-center text-white"
+            ><img
+              src="/public/Logo ( Mon Marché ) Arrière-Plan Désactivé.png"
+              alt="" /></span
+          >Mon<span class="-ml-2 text-[#ea580c]">Marché</span>
+        </a>
+        <nav
+          class="hidden items-center gap-7 text-sm font-semibold text-[#53685a] lg:flex"
+          aria-label="Navigation principale"
+        >
+          <a class="text-[#15803d]" href="#accueil">Accueil</a
+          ><a class="hover:text-[#15803d]" href="#catalogue">Catalogue</a
+          ><a class="hover:text-[#15803d]" href="#paniers">Paniers de saison</a
+          ><a class="hover:text-[#15803d]" href="#engagements">Engagements</a>
+        </nav>
+        <div class="flex w-full items-center gap-3 lg:w-auto">
+          <div class="relative min-w-0 flex-1 lg:w-52">
+            <label for="search" class="sr-only">Rechercher un produit</label
+            ><svg
+              class="pointer-events-none absolute left-4 top-3.5 text-[#829287]"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m16 16 4 4" /></svg
+            ><input
+              id="search"
+              type="search"
+              autocomplete="off"
+              aria-controls="search-results"
+              aria-expanded="false"
+              placeholder="Rechercher un produit..."
+              class="h-11 w-full rounded-full border border-[#e5ebe3] bg-white pl-11 pr-4 text-sm outline-none placeholder:text-[#9ba79d] focus:border-[#15803d]"
+            />
+            <div
+              id="search-results"
+              class="absolute left-0 top-full z-40 mt-2 hidden max-h-80 w-full min-w-full overflow-y-auto rounded-2xl border border-[#e5ebe3] bg-white p-2 shadow-xl sm:left-auto sm:right-0 sm:min-w-80"
+              aria-label="Produits disponibles"
+            ></div>
+            <p id="search-status" class="sr-only" role="status"></p>
+          </div>
+          <button
+            id="cart-open"
+            class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#e2e9e1] bg-white text-[#183c2a] hover:border-[#15803d]"
+            aria-label="Ouvrir le panier"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M3 4h2l2 11h11l2-8H6" />
+              <circle cx="9" cy="20" r="1" />
+              <circle cx="18" cy="20" r="1" /></svg
+            ><span
+              id="cart-count"
+              class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#ea580c] px-1 text-[11px] font-bold text-white"
+              >0</span
+            >
+          </button>
+        </div>
+        <nav
+          class="order-last flex w-full items-center gap-5 overflow-x-auto pb-1 text-xs font-semibold text-[#53685a] lg:hidden"
+          aria-label="Navigation mobile"
+        >
+          <a class="shrink-0 text-[#15803d]" href="#accueil">Accueil</a
+          ><a class="shrink-0" href="#catalogue">Catalogue</a
+          ><a class="shrink-0" href="#paniers">Paniers de saison</a
+          ><a class="shrink-0" href="#engagements">Engagements</a>
+        </nav>
+      </div>
+    </header>
+    <main id="accueil">
+      <section
+        class="mx-auto max-w-7xl px-5 pb-10 pt-7 lg:px-8 lg:pb-16 lg:pt-10"
+      >
+        <div
+          class="overflow-hidden rounded-[28px] bg-[#e6f3e7] md:flex md:min-h-[460px]"
+        >
+          <div
+            class="flex flex-1 flex-col items-start justify-center px-7 py-12 sm:px-12 lg:px-14 lg:py-14"
+          >
+            <span
+              class="mb-5 inline-flex items-center gap-2 rounded-full bg-white/75 px-4 py-2 text-xs font-bold uppercase tracking-[.12em] text-[#15803d]"
+              ><span class="h-2 w-2 rounded-full bg-[#15803d]"></span> Du champ
+              à votre assiette</span
+            >
+            <h1
+              class="max-w-xl text-balance text-4xl font-extrabold leading-[1.15] tracking-[-.045em] text-[#163f29] sm:text-5xl lg:text-[52px]"
+            >
+              Le frais a meilleur goût
+              <span class="text-[#15803d]">quand il est local.</span>
+            </h1>
+            <p class="mt-5 max-w-md text-base leading-7 text-[#536f5a]">
+              Des fruits et légumes frais, cueillis du jour et livrés chez vous.
+              En direct de nos producteurs, tout simplement.
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a
+                href="#catalogue"
+                class="inline-flex items-center gap-3 rounded-full bg-[#ea580c] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#c94b0a]"
+                >Commander maintenant <span aria-hidden="true">→</span></a
+              ><a
+                href="#paniers"
+                class="rounded-full border border-[#aac9ad] bg-transparent px-6 py-3.5 text-sm font-bold text-[#214b30] hover:bg-white/60"
+                >Découvrir les paniers</a
+              >
+            </div>
+            <div class="mt-8 flex items-center gap-3">
+              <div class="flex -space-x-2" aria-hidden="true">
+                <span
+                  class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#e6f3e7] bg-[#b8d9bb] text-xs font-bold"
+                  >M</span
+                ><span
+                  class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#e6f3e7] bg-[#d5c9a8] text-xs font-bold"
+                  >A</span
+                ><span
+                  class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#e6f3e7] bg-[#f0bc94] text-xs font-bold"
+                  >F</span
+                >
+              </div>
+              <p class="text-xs leading-5 text-[#607b65]">
+                <strong class="text-[#214b30]"
+                  >La fraîcheur, tout simplement</strong
+                ><br />À partager à chaque repas
+              </p>
+            </div>
+          </div>
+          <div
+            class="hero-image min-h-[200px]  flex-1 lg:min-h-0 "
+            role="img"
+            aria-label="Panier généreux de fruits et légumes frais sur une table"
+          ><img src="/public/Champs.jpg" class="h-full w-full object-cover object-center" alt="Champs de fruits et légumes"/>
+        </div>
+        </div>
+        <div
+          class="mt-7 grid grid-cols-1 gap-5 rounded-2xl border border-[#e7ece5] bg-white px-6 py-6 sm:grid-cols-3 sm:gap-3 lg:px-12"
+        >
+          <div class="flex items-center gap-3">
+            <span
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#edf7ed] text-[#15803d]"
+              ><svg
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M3 6h12v11H3zM15 10h3l3 3v4h-6z" />
+                <circle cx="7" cy="18" r="2" />
+                <circle cx="18" cy="18" r="2" /></svg
+            ></span>
+            <div>
+              <p class="text-sm font-bold">Livraison express 24h</p>
+              <p class="mt-1 text-xs text-[#859188]">
+                La fraîcheur sans attendre
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 sm:justify-center">
+            <span
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#edf7ed] text-[#15803d]"
+              ><svg
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M20 4C11 4 5 7 5 14a5 5 0 0 0 5 5c7 0 10-6 10-15Z" />
+                <path d="M4 21c2-5 6-9 12-12" /></svg
+            ></span>
+            <div>
+              <p class="text-sm font-bold">100% Frais &amp; Local</p>
+              <p class="mt-1 text-xs text-[#859188]">
+                De nos producteurs à vous
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 sm:justify-end">
+            <span
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#edf7ed] text-[#15803d]"
+              ><svg
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <rect x="4" y="10" width="16" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" /></svg
+            ></span>
+            <div>
+              <p class="text-sm font-bold">Paiement sécurisé</p>
+              <p class="mt-1 text-xs text-[#859188]">En toute tranquillité</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="catalogue" class="scroll-mt-32 bg-white py-16 lg:py-20">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div class="flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <p
+                class="mb-3 text-xs font-bold uppercase tracking-[.18em] text-[#ea580c]"
+              >
+                La sélection du marché
+              </p>
+              <h2
+                class="text-3xl font-extrabold tracking-[-.04em] text-[#173c29] sm:text-4xl"
+              >
+                La fraîcheur à portée de main
+              </h2>
+              <p class="mt-3 text-sm leading-6 text-[#7b8b7e]">
+                De bons produits, choisis avec soin pour vos repas de tous les
+                jours.
+              </p>
+            </div>
+            <a
+              href="#catalogue"
+              class="hidden text-sm font-bold text-[#15803d] sm:block"
+              >Tous nos produits <span class="ml-2">→</span></a
+            >
+          </div>
+          <div
+            class="my-8 flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filtrer par catégorie"
+          >
+            <button
+              class="filter rounded-full border border-[#e4ebe3] px-5 py-2.5 text-sm font-semibold text-[#66806c]"
+              data-filter="Tout"
+              aria-pressed="true"
+            >
+              Tout</button
+            ><button
+              class="filter rounded-full border border-[#e4ebe3] px-5 py-2.5 text-sm font-semibold text-[#66806c]"
+              data-filter="Légumes"
+              aria-pressed="false"
+            >
+              Légumes</button
+            ><button
+              class="filter rounded-full border border-[#e4ebe3] px-5 py-2.5 text-sm font-semibold text-[#66806c]"
+              data-filter="Fruits"
+              aria-pressed="false"
+            >
+              Fruits</button
+            ><button
+              class="filter rounded-full border border-[#e4ebe3] px-5 py-2.5 text-sm font-semibold text-[#66806c]"
+              data-filter="Paniers Bio"
+              aria-pressed="false"
+            >
+              Paniers Bio</button
+            ><button
+              class="filter rounded-full border border-[#e4ebe3] px-5 py-2.5 text-sm font-semibold text-[#66806c]"
+              data-filter="Aromates"
+              aria-pressed="false"
+            >
+              Aromates
+            </button>
+          </div>
+          <div
+            id="products"
+            class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6"
+          ></div>
+          <p
+            id="empty-results"
+            class="hidden rounded-2xl bg-[#f4f8f3] p-8 text-center text-sm text-[#667c6a]"
+          >
+            Aucun produit ne correspond à votre recherche.
+          </p>
+        </div>
+      </section>
+      <section id="paniers" class="scroll-mt-32 bg-[#fafaf9] py-16 lg:py-20">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div
+            class="relative overflow-hidden rounded-[28px] bg-[#174f30] px-7 py-12 text-white sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:px-16"
+          >
+            <div class="max-w-xl">
+              <p
+                class="text-xs font-bold uppercase tracking-[.18em] text-[#bbdfba]"
+              >
+                Le meilleur de la saison
+              </p>
+              <h2
+                class="mt-4 text-balance text-3xl font-extrabold tracking-[-.04em] sm:text-4xl"
+              >
+                Un panier plein de bonnes choses.
+              </h2>
+              <p class="mt-4 max-w-lg text-sm leading-7 text-[#d5e8d7]">
+                Une belle sélection de fruits et légumes de saison, imaginée
+                pour simplifier votre semaine et régaler toute la famille.
+              </p>
+              <button
+                id="basket-link"
+                class="mt-7 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-[#174f30] hover:bg-[#e1f0df]"
+              >
+                Découvrir notre panier <span class="ml-2">→</span>
+              </button>
+            </div>
+            <div
+              class="mt-8 flex h-40 w-full items-center justify-center overflow-hidden rounded-2xl lg:mt-0 lg:h-48 lg:w-80"
+            >
+              <img
+                src="/public/market-hero.png"
+                alt="Panier de fruits et légumes de saison"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="engagements" class="scroll-mt-32 bg-white py-16 lg:py-20">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div class="text-center">
+            <p
+              class="mb-3 text-xs font-bold uppercase tracking-[.18em] text-[#ea580c]"
+            >
+              Du bon, tout simplement
+            </p>
+            <h2 class="text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">
+              Nos engagements, votre confiance
+            </h2>
+            <p class="mt-3 text-sm leading-6 text-[#7b8b7e]">
+              Mieux manger commence par de meilleurs choix.
+            </p>
+          </div>
+          <div class="mt-10 grid gap-5 md:grid-cols-3">
+            <article class="rounded-2xl bg-[#f6f9f5] p-7">
+              <span
+                class="flex h-12 w-12 items-center justify-center rounded-full bg-[#e0f1df] text-[#15803d]"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path
+                    d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                  /></svg
+              ></span>
+              <h3 class="mt-5 text-lg font-bold">Récolté au bon moment</h3>
+              <p class="mt-2 text-sm leading-6 text-[#748679]">
+                Des produits sélectionnés pour leur fraîcheur et leur goût, au
+                rythme des saisons.
+              </p>
+            </article>
+            <article class="rounded-2xl bg-[#f6f9f5] p-7">
+              <span
+                class="flex h-12 w-12 items-center justify-center rounded-full bg-[#e0f1df] text-[#15803d]"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                >
+                  <path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-7h6v7" /></svg
+              ></span>
+              <h3 class="mt-5 text-lg font-bold">Producteurs locaux</h3>
+              <p class="mt-2 text-sm leading-6 text-[#748679]">
+                Nous privilégions les circuits courts et ceux qui cultivent près
+                de chez nous.
+              </p>
+            </article>
+            <article class="rounded-2xl bg-[#f6f9f5] p-7">
+              <span
+                class="flex h-12 w-12 items-center justify-center rounded-full bg-[#e0f1df] text-[#15803d]"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                >
+                  <path d="M20 4C11 4 5 7 5 14a5 5 0 0 0 5 5c7 0 10-6 10-15Z" />
+                  <path d="M4 21c2-5 6-9 12-12" /></svg
+              ></span>
+              <h3 class="mt-5 text-lg font-bold">Moins d'emballages</h3>
+              <p class="mt-2 text-sm leading-6 text-[#748679]">
+                Une livraison pensée pour limiter les déchets et faire du bien à
+                la planète.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-[#143d29] text-[#d3e3d4]">
+      <div class="mx-auto max-w-7xl px-5 py-14 lg:px-8">
+        <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <a href="#accueil" class="heading text-xl font-extrabold text-white"
+              >Mon<span class="text-[#fb9c5c]">Marché</span></a
+            >
+            <p class="mt-4 max-w-xs text-sm leading-7 text-[#b8cdbb]">
+              Le meilleur de la nature, de nos producteurs à votre table.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-bold text-white">À découvrir</h3>
+            <div class="mt-4 flex flex-col gap-3 text-sm">
+              <a href="#catalogue">Notre catalogue</a
+              ><a href="#paniers">Paniers de saison</a
+              ><a href="#engagements">Nos engagements</a>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-bold text-white">Contact &amp; livraison</h3>
+            <div class="mt-4 flex flex-col gap-3 text-sm">
+              <a href="mailto:astralityea@gmail.com">astralityea@gmail.com</a>
+              <p>Livraison du lundi au samedi</p>
+              <p>De 8h à 18h</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-bold text-white">
+              Un peu de frais dans votre boîte mail
+            </h3>
+            <p class="mt-4 text-sm leading-6 text-[#b8cdbb]">
+              Conseils de saison et nouvelles du marché.
+            </p>
+            <form id="newsletter" class="mt-4 flex gap-2">
+              <label for="email" class="sr-only">Votre adresse e-mail</label
+              ><input
+                id="email"
+                type="email"
+                required
+                placeholder="Votre e-mail"
+                class="min-w-0 flex-1 rounded-full bg-white px-4 py-3 text-sm text-[#143d29] placeholder:text-[#87998c]"
+              /><button
+                class="rounded-full bg-[#ea580c] px-4 text-white"
+                aria-label="S'inscrire à la newsletter"
+              >
+                →
+              </button>
+            </form>
+            <p id="newsletter-message" class="mt-2 text-xs" role="status"></p>
+          </div>
+        </div>
+        <div class="mt-12 border-t border-white/15 pt-6 text-xs text-[#b8cdbb]">
+          © 2026 Mon Marché. Cultivons le goût des bonnes choses.
+        </div>
+      </div>
+    </footer>
+    <div
+      id="cart-overlay"
+      class="overlay invisible fixed inset-0 z-40 bg-[#102e1d]/50 opacity-0"
+    ></div>
+    <aside
+      id="cart-drawer"
+      class="drawer fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-white shadow-2xl"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-title"
+      aria-hidden="true"
+      inert
+    >
+      <div
+        class="flex items-center justify-between border-b border-[#edf1eb] px-6 py-6"
+      >
+        <div>
+          <p
+            class="text-xs font-bold uppercase tracking-[.15em] text-[#ea580c]"
+          >
+            Votre sélection
+          </p>
+          <h2 id="cart-title" class="mt-1 text-2xl font-extrabold">
+            Mon panier
+          </h2>
+        </div>
+        <button
+          id="cart-close"
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-[#f2f6f1] text-xl"
+          aria-label="Fermer le panier"
+        >
+          ×
+        </button>
+      </div>
+      <div class="border-b border-[#edf1eb] px-6 py-5">
+        <p id="delivery-message" class="text-sm text-[#5b7160]"></p>
+        <div class="mt-3 h-2 overflow-hidden rounded-full bg-[#e9f0e8]">
+          <div
+            id="delivery-progress"
+            class="h-full rounded-full bg-[#15803d] transition-all"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-5"></div>
+      <div class="border-t border-[#edf1eb] px-6 py-6">
+        <div class="flex justify-between text-base font-bold">
+          <span>Sous-total</span><span id="cart-total">0 FCFA</span>
+        </div>
+        <p class="mt-2 text-xs leading-5 text-[#829087]">
+          Frais de livraison calculés à la commande.
+        </p>
+        <button
+          id="checkout"
+          aria-expanded="false"
+          aria-controls="checkout-options"
+          class="mt-5 w-full rounded-full bg-[#ea580c] px-5 py-4 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Valider la commande <span aria-hidden="true">→</span>
+        </button>
+        <div id="checkout-options" class="mt-4 hidden">
+          <p class="mb-3 text-center text-sm text-[#5b7160]">
+            Choisissez comment envoyer votre commande :
+          </p>
+          <div class="flex flex-col gap-2">
+            <a
+              id="checkout-whatsapp"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-full bg-[#15803d] px-5 py-3 text-center text-sm font-bold text-white hover:bg-[#126b33]"
+              >Envoyer par WhatsApp</a
+            ><a
+              id="checkout-gmail"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-full border border-[#d8e5d7] bg-white px-5 py-3 text-center text-sm font-bold text-[#174f30] hover:bg-[#f4f8f3]"
+              >Envoyer par Gmail</a
+            >
+          </div>
+          <p class="mt-3 text-center text-xs leading-5 text-[#627767]">
+            Votre message sera préparé : pensez à l’envoyer pour confirmer votre
+            demande.
+          </p>
+        </div>
+        <p
+          id="checkout-message"
+          role="status"
+          class="mt-3 text-center text-sm leading-5 text-[#15803d]"
+        ></p>
+      </div>
+    </aside>
+    <script>
+      const products = [
+        {
+          id: 1,
+          name: 'Tomates grappes',
+          unit: '500 g',
+          price: 1500,
+          category: 'Légumes',
+          badge: 'Bio',
+          image:
+            'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 2,
+          name: 'Avocats Hass',
+          unit: '2 pièces',
+          price: 2500,
+          category: 'Fruits',
+          badge: 'Bio',
+          image:
+            'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 3,
+          name: 'Mangues mûres',
+          unit: '1 kg',
+          price: 3000,
+          category: 'Fruits',
+          badge: '-15%',
+          image:
+            'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 4,
+          name: 'Carottes nouvelles',
+          unit: '1 botte',
+          price: 1200,
+          category: 'Légumes',
+          badge: 'Bio',
+          image:
+            'https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 5,
+          name: 'Bananes douces',
+          unit: '1 kg',
+          price: 1800,
+          category: 'Fruits',
+          badge: '',
+          image:
+            'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 6,
+          name: 'Fraises de saison',
+          unit: '250 g',
+          price: 3500,
+          category: 'Fruits',
+          badge: '-15%',
+          image:
+            'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 7,
+          name: 'Épinards frais',
+          unit: '1 botte',
+          price: 1500,
+          category: 'Légumes',
+          badge: 'Bio',
+          image:
+            'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          id: 8,
+          name: 'Panier Semaine Famille',
+          unit: '1 panier',
+          price: 15000,
+          category: 'Paniers Bio',
+          badge: 'Bio',
+          image: '/public/market-hero.png',
+        },
+        {
+          id: 9,
+          name: 'Basilic frais',
+          unit: '1 botte',
+          price: 800,
+          category: 'Aromates',
+          badge: '',
+          image: '/public/basilic.jpg',
+        },
+        {
+          id: 10,
+          name: 'Menthe fraîche',
+          unit: '1 botte',
+          price: 800,
+          category: 'Aromates',
+          badge: '',
+          image: '/public/menthe.png',
+        },
+        {
+          id: 11,
+          name: 'Courgettes vertes',
+          unit: '1 kg',
+          price: 2000,
+          category: 'Légumes',
+          badge: '',
+          image: '/public/courgettes.png',
+        },
+        {
+          id: 12,
+          name: 'Oranges à jus',
+          unit: '1 kg',
+          price: 2000,
+          category: 'Fruits',
+          badge: '',
+          image: '/public/oranges.png',
+        },
+      ];
+      const money = (value) =>
+        new Intl.NumberFormat('fr-FR').format(value) + ' FCFA';
+      const cart = new Map();
+      let category = 'Tout';
+      const productsEl = document.querySelector('#products');
+      const search = document.querySelector('#search');
+      const searchResults = document.querySelector('#search-results');
+      const searchStatus = document.querySelector('#search-status');
+      const normalize = (value) =>
+        value
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLocaleLowerCase('fr')
+          .trim();
+      const matchingProducts = () =>
+        products.filter((product) =>
+          normalize(product.name + ' ' + product.category).includes(
+            normalize(search.value)
+          )
+        );
+      function hideSearchResults() {
+        searchResults.classList.add('hidden');
+        search.setAttribute('aria-expanded', 'false');
+      }
+      function showSearchResults() {
+        const matches = matchingProducts();
+        searchResults.innerHTML = matches.length
+          ? matches
+              .map(
+                (product) =>
+                  `<button type="button" data-suggest="${product.id}" class="flex w-full items-center gap-3 rounded-xl p-2 text-left hover:bg-[#f1f7ef] focus:bg-[#f1f7ef]" aria-label="Ajouter ${product.name} au panier"><img src="${product.image}" alt="" class="h-12 w-12 shrink-0 rounded-lg object-cover"><span class="min-w-0 flex-1"><span class="block text-sm font-bold text-[#183c2a]">${product.name}</span><span class="block text-xs text-[#667c6a]">${product.unit}</span></span><span class="shrink-0 text-xs font-bold text-[#15803d]">${money(product.price)}</span><span aria-hidden="true" class="text-lg text-[#15803d]">+</span></button>`
+              )
+              .join('')
+          : '<p class="px-3 py-4 text-sm text-[#667c6a]">Aucun produit trouvé.</p>';
+        searchResults.classList.remove('hidden');
+        search.setAttribute('aria-expanded', 'true');
+        searchStatus.textContent = `${matches.length} produit${matches.length === 1 ? '' : 's'} disponible${matches.length === 1 ? '' : 's'}.`;
+      }
+      const drawer = document.querySelector('#cart-drawer');
+      const overlay = document.querySelector('#cart-overlay');
+      const closeButton = document.querySelector('#cart-close');
+      let previouslyFocused;
+      function renderProducts() {
+        const query = normalize(search.value);
+        const shown = products.filter(
+          (product) =>
+            (category === 'Tout' || product.category === category) &&
+            normalize(product.name + ' ' + product.category).includes(query)
+        );
+        productsEl.innerHTML = shown
+          .map(
+            (product) =>
+              `<article class="product-card group overflow-hidden rounded-2xl border border-[#edf1eb] bg-white"><div class="relative aspect-[1.12] overflow-hidden bg-[#f2f5ef]"><img src="${product.image}" alt="${product.name}" loading="lazy" class="product-image h-full w-full object-cover">${product.badge ? `<span class="absolute left-3 top-3 rounded-full ${product.badge === 'Bio' ? 'bg-[#e1f2df] text-[#15803d]' : 'bg-[#fff0e6] text-[#d75411]'} px-3 py-1 text-xs font-bold">${product.badge}</span>` : ''}</div><div class="p-4"><p class="text-xs text-[#99a69b]">${product.unit}</p><h3 class="mt-1 min-h-[2.8rem] text-sm font-bold leading-5 sm:min-h-0 sm:text-base">${product.name}</h3><div class="mt-4 flex items-center justify-between gap-2"><span class="text-sm font-extrabold text-[#15803d] sm:text-base">${money(product.price)}</span><button data-add="${product.id}" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e7f4e6] text-xl font-medium text-[#15803d] hover:bg-[#15803d] hover:text-white" aria-label="Ajouter ${product.name} au panier">+</button></div></div></article>`
+          )
+          .join('');
+        document
+          .querySelector('#empty-results')
+          .classList.toggle('hidden', shown.length !== 0);
+      }
+      function renderCart() {
+        const items = [...cart.entries()].map(([id, quantity]) => ({
+          ...products.find((p) => p.id === id),
+          quantity,
+        }));
+        const count = items.reduce((sum, item) => sum + item.quantity, 0);
+        const total = items.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0
+        );
+        document.querySelector('#cart-count').textContent = count;
+        document.querySelector('#cart-total').textContent = money(total);
+        document.querySelector('#delivery-progress').style.width =
+          Math.min((total / 25000) * 100, 100) + '%';
+        document.querySelector('#delivery-message').textContent =
+          total >= 25000
+            ? 'Bonne nouvelle, votre livraison est offerte !'
+            : `Plus que ${money(25000 - total)} pour la livraison offerte.`;
+        document.querySelector('#checkout').disabled = !count;
+        if (!count) {
+          document.querySelector('#checkout-options').classList.add('hidden');
+          document
+            .querySelector('#checkout')
+            .setAttribute('aria-expanded', 'false');
+        }
+        if (count) updateCheckoutLinks(items, total);
+        document.querySelector('#cart-items').innerHTML = items.length
+          ? items
+              .map(
+                (item) =>
+                  `<div class="flex gap-4 border-b border-[#edf1eb] py-4"><img src="${item.image}" alt="" class="h-20 w-20 rounded-xl object-cover"><div class="min-w-0 flex-1"><div class="flex items-start justify-between gap-2"><div><h3 class="text-sm font-bold">${item.name}</h3><p class="mt-1 text-xs text-[#91a095]">${item.unit}</p></div><button data-remove="${item.id}" class="text-xs text-[#7d8b80] underline" aria-label="Supprimer ${item.name}">Retirer</button></div><div class="mt-3 flex items-center justify-between"><div class="flex items-center gap-3 rounded-full border border-[#e4ebe3] px-3 py-1"><button data-decrease="${item.id}" aria-label="Diminuer la quantité de ${item.name}">−</button><span class="text-sm">${item.quantity}</span><button data-add="${item.id}" aria-label="Augmenter la quantité de ${item.name}">+</button></div><strong class="text-sm text-[#15803d]">${money(item.price * item.quantity)}</strong></div></div></div>`
+              )
+              .join('')
+          : '<div class="flex h-full flex-col items-center justify-center text-center"><p class="text-lg font-bold">Votre panier est vide</p><p class="mt-2 text-sm text-[#859188]">Il ne demande qu’à être rempli de fraîcheur.</p><button id="continue-shopping" class="mt-5 text-sm font-bold text-[#15803d] underline">Découvrir les produits</button></div>';
+      }
+      function updateCheckoutLinks(items, total) {
+        const rows = items.map(
+          (item) =>
+            `${item.name} (${item.quantity} × ${item.unit}) | ${money(item.price * item.quantity)}`
+        );
+        const message = `Bonjour / Bonsoir MarchéFrais vous allez bien? Voici mes commandes\n\nProduit | Prix\n${rows.join('\n')}\n\nSous-total : ${money(total)}`;
+        const whatsapp = new URL('https://wa.me/2250720743626');
+        whatsapp.searchParams.set('text', message);
+        document.querySelector('#checkout-whatsapp').href = whatsapp.toString();
+        const gmail = new URL('https://mail.google.com/mail/');
+        gmail.search = new URLSearchParams({
+          view: 'cm',
+          fs: '1',
+          to: 'astralityea@gmail.com',
+          su: 'Commande MarchéFrais',
+          body: message,
+        }).toString();
+        document.querySelector('#checkout-gmail').href = gmail.toString();
+      }
+      function openCart() {
+        previouslyFocused = document.activeElement;
+        drawer.classList.add('open');
+        drawer.removeAttribute('inert');
+        drawer.setAttribute('aria-hidden', 'false');
+        overlay.classList.remove('invisible', 'opacity-0');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+      }
+      function closeCart() {
+        drawer.classList.remove('open');
+        drawer.setAttribute('inert', '');
+        drawer.setAttribute('aria-hidden', 'true');
+        overlay.classList.add('invisible', 'opacity-0');
+        document.body.style.overflow = '';
+        if (previouslyFocused) previouslyFocused.focus();
+      }
+      document.addEventListener('click', (event) => {
+        const suggestion = event.target.closest('[data-suggest]');
+        const add = event.target.closest('[data-add]');
+        const decrease = event.target.closest('[data-decrease]');
+        const remove = event.target.closest('[data-remove]');
+        if (suggestion) {
+          const id = Number(suggestion.dataset.suggest);
+          const product = products.find((item) => item.id === id);
+          cart.set(id, (cart.get(id) || 0) + 1);
+          search.value = '';
+          category = 'Tout';
+          document
+            .querySelectorAll('.filter')
+            .forEach((filter) =>
+              filter.setAttribute(
+                'aria-pressed',
+                String(filter.dataset.filter === category)
+              )
+            );
+          renderProducts();
+          renderCart();
+          search.focus();
+          hideSearchResults();
+          searchStatus.textContent = `${product.name} ajouté au panier.`;
+        }
+        if (!event.target.closest('#search-results') && event.target !== search)
+          hideSearchResults();
+        if (add) {
+          const id = Number(add.dataset.add);
+          cart.set(id, (cart.get(id) || 0) + 1);
+          document.querySelector('#checkout-message').textContent = '';
+          renderCart();
+        }
+        if (decrease) {
+          const id = Number(decrease.dataset.decrease);
+          const quantity = cart.get(id) || 0;
+          if (quantity <= 1) cart.delete(id);
+          else cart.set(id, quantity - 1);
+          renderCart();
+        }
+        if (remove) {
+          cart.delete(Number(remove.dataset.remove));
+          renderCart();
+        }
+        if (event.target.closest('#continue-shopping')) closeCart();
+      });
+      document.querySelectorAll('.filter').forEach((button) =>
+        button.addEventListener('click', () => {
+          category = button.dataset.filter;
+          document
+            .querySelectorAll('.filter')
+            .forEach((filter) =>
+              filter.setAttribute('aria-pressed', String(filter === button))
+            );
+          renderProducts();
+        })
+      );
+      search.addEventListener('focus', showSearchResults);
+      search.addEventListener('input', () => {
+        category = 'Tout';
+        document
+          .querySelectorAll('.filter')
+          .forEach((filter) =>
+            filter.setAttribute(
+              'aria-pressed',
+              String(filter.dataset.filter === category)
+            )
+          );
+        renderProducts();
+        showSearchResults();
+      });
+      search.addEventListener('keydown', (event) => {
+        if (
+          event.key === 'ArrowDown' &&
+          !event.nativeEvent?.isComposing &&
+          event.keyCode !== 229
+        ) {
+          const first = searchResults.querySelector('button');
+          if (first) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+        if (event.key === 'Escape') {
+          hideSearchResults();
+        }
+      });
+      searchResults.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          hideSearchResults();
+          search.focus();
+          hideSearchResults();
+        }
+      });
+      document.querySelector('#cart-open').addEventListener('click', openCart);
+      closeButton.addEventListener('click', closeCart);
+      overlay.addEventListener('click', closeCart);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && drawer.classList.contains('open'))
+          closeCart();
+        if (event.key === 'Tab' && drawer.classList.contains('open')) {
+          const focusable = [
+            ...drawer.querySelectorAll(
+              'button:not(:disabled), a[href], input:not(:disabled)'
+            ),
+          ];
+          if (event.shiftKey && document.activeElement === focusable[0]) {
+            event.preventDefault();
+            focusable[focusable.length - 1].focus();
+          } else if (
+            !event.shiftKey &&
+            document.activeElement === focusable[focusable.length - 1]
+          ) {
+            event.preventDefault();
+            focusable[0].focus();
+          }
+        }
+      });
+      document.querySelector('#checkout').addEventListener('click', () => {
+        const options = document.querySelector('#checkout-options');
+        const show = options.classList.contains('hidden');
+        options.classList.toggle('hidden', !show);
+        document
+          .querySelector('#checkout')
+          .setAttribute('aria-expanded', String(show));
+      });
+      document
+        .querySelector('#newsletter')
+        .addEventListener('submit', (event) => {
+          event.preventDefault();
+          document.querySelector('#newsletter-message').textContent =
+            'Démonstration uniquement : votre adresse n’a pas été enregistrée.';
+        });
+      document.querySelector('#basket-link').addEventListener('click', () => {
+        category = 'Paniers Bio';
+        search.value = '';
+        document
+          .querySelectorAll('.filter')
+          .forEach((filter) =>
+            filter.setAttribute(
+              'aria-pressed',
+              String(filter.dataset.filter === category)
+            )
+          );
+        renderProducts();
+        document
+          .querySelector('#catalogue')
+          .scrollIntoView({ behavior: 'smooth' });
+      });
+      renderProducts();
+      renderCart();
+    </script>
+  </body>
+</html>
