@@ -861,7 +861,7 @@
           (item) =>
             `${item.name} (${item.quantity} × ${item.unit}) | ${money(item.price * item.quantity)}`
         );
-        const message = `Bonjour / Bonsoir MarchéFrais vous allez bien? Voici mes commandes\n\nProduit | Prix\n${rows.join('\n')}\n\nSous-total : ${money(total)}\n\nCommande effectuée depuis le site : ${siteUrl}`;
+        const message = `Bonjour / Bonsoir Mon Marché vous allez bien? Voici mes commandes\n\nProduit | Prix\n${rows.join('\n')}\n\nSous-total : ${money(total)}\n\nCommande effectuée depuis le site : ${siteUrl}`;
         const whatsapp = new URL('https://wa.me/2250720743629');
         whatsapp.searchParams.set('text', message);
         document.querySelector('#checkout-whatsapp').href = whatsapp.toString();
